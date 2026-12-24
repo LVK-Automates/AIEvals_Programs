@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 print(os.getenv("OPENAI_API_KEY") is not None)
-metric = AnswerRelevancyMetric(threshold=0.7, model="gpt-4o-mini", include_reason=True)
+metric = AnswerRelevancyMetric(threshold=0.7, model="gpt-5.5", include_reason=True)
 
 question = "What is Selenium Grid?"
 

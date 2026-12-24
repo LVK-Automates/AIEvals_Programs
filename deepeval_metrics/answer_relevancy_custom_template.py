@@ -209,7 +209,7 @@ def main():
 
         results.append({
             "row_num": row["row_num"],
-            "custom_score": metric.score,
+            "custom_score": round(metric.score, 2),
             "custom_passed": "PASS" if metric.is_successful() else "FAIL",
             "custom_reason": metric.reason,
         })

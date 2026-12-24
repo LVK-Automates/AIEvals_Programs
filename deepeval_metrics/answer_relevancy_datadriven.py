@@ -66,7 +66,7 @@ class ExcelUtils:
 def main():
     load_dotenv()
 
-    metric = AnswerRelevancyMetric(threshold=0.7, model="gpt-4o-mini", include_reason=True)
+    metric = AnswerRelevancyMetric(threshold=0.7, model="gpt-5.5", include_reason=True)
 
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     excel_path = os.path.join(project_root, "testdata", "answer_relevancy_testdata.xlsx")
@@ -86,7 +86,7 @@ def main():
 
         results.append({
             "row_num": row["row_num"],
-            "score": metric.score,
+            "score": round(metric.score, 2),
             "passed": "PASS" if metric.is_successful() else "FAIL",
             "reason": metric.reason,
         })
