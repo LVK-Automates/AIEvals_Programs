@@ -59,3 +59,22 @@ class excelUtils:
     def split_lines(text):
         """Split a cell with one item per line (e.g. retrieved chunks) into a clean list."""
         return [line.strip() for line in text.split("\n") if line.strip()]
+
+    @staticmethod
+    def parse_turns(text):
+        """Parse a conversation cell into a list of (role, content) tuples.
+
+        One turn per line, starting with 'User:' or 'Assistant:'.
+        """
+        turns = []
+        for line in text.split("\n"):
+            line = line.strip()
+            if not line:
+                continue
+            for prefix, role in (("user:", "user"), ("assistant:", "assistant")):
+                if line.lower().startswith(prefix):
+                    turns.append((role, line[len(prefix):].strip()))
+                    break
+            else:
+                raise ValueError(f"Line must start with 'User:' or 'Assistant:': {line}")
+        return turns
